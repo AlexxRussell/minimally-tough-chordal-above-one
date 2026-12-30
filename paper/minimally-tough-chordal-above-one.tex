@@ -1,0 +1,462 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={No noncomplete chordal graph is minimally t-tough for t > 1},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Graph toughness and chordal clique trees},
+  pdfkeywords={chordal graphs, toughness, minimally tough graphs, clique trees, leaf separators}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Minimally tough chordal graphs above one]{No noncomplete chordal graph is minimally $t$-tough for $t > 1$}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{30 December 2026}
+\subjclass[2020]{Primary 05C40; Secondary 05C75, 05C05}
+\keywords{chordal graphs, toughness, minimally tough graphs, clique trees, leaf separators}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be a finite simple noncomplete chordal graph and let $t > 1$ be real.
+We prove that if $G$ is $t$-tough, then in any clique tree of $G$ some leaf separator contains an edge $xy$ such that $G - xy$ remains $t$-tough.
+In particular, no finite simple noncomplete chordal graph is minimally $t$-tough for any real $t > 1$, resolving the conjecture of Dallard, Fern\'andez, Katona, Milani\v{c}, and Varga.
+The proof is completely elementary and self-contained: assuming every leaf-separator edge is critical, each witness cut isolates both endpoints and restricts the total weight of an upward path in the clique tree; double-covering a deepest branching subtree yields a strict contradiction with the lower bound supplied by its disjoint leaf bags.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The toughness $\tau(G)$ of a finite simple noncomplete graph $G = (V, E)$, introduced by Chv\'atal~\cite{Chvatal1973}, is defined as
+\[\tau(G) = \min \left\{ \frac{|S|}{c(G - S)} : S \subseteq V,\; c(G - S) \ge 2 \right\},\]
+where $c(H)$ denotes the number of connected components of a graph $H$ (with the convention $c(\varnothing) = 0$).
+For a real number $t > 0$, a graph $G$ is \emph{$t$-tough} if $c(G - S) \ge 2$ implies $|S| \ge t\,c(G - S)$, and a noncomplete graph $G$ is \emph{minimally $t$-tough} if $\tau(G) = t$ and $\tau(G - e) < t$ for every edge $e \in E$.
+Notice that $G - e$ is not required to preserve any hereditary property of $G$.
+
+A graph is \emph{chordal} if it contains no induced cycle of length at least four.
+Katona and Varga~\cite{KatonaVarga2023} proved that no chordal graph is minimally $t$-tough for any rational $t \in (1/2, 1]$, and Katona and Khan~\cite{KatonaKhan2024} completely characterized minimally $t$-tough chordal graphs for $t \le 1/2$.
+For $t > 1$, Dallard, Fern\'andez, Katona, Milani\v{c}, and Varga~\cite{DFKMV2025} conjectured that no noncomplete chordal graph is minimally $t$-tough, establishing this for split graphs, strongly chordal graphs, and chordal graphs with a universal vertex (even for $t > 1/2$).
+Related results for subclasses of weakly chordal graphs were proved by Gollin, Milani\v{c}, and Ogrin~\cite{GMO2026}.
+
+In this note we prove the full conjecture for all real $t > 1$, in the following stronger local form.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite simple noncomplete chordal graph and let $t > 1$ be real.
+Suppose $G$ is $t$-tough.
+In any clique tree of $G$, some leaf and its neighbour have two common vertices $x, y$ such that $G - xy$ is still $t$-tough.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+No finite simple noncomplete chordal graph is minimally $t$-tough for any real $t > 1$.
+\end{corollary}
+
+Write $n = |V(G)|$.
+For any subset $U \subseteq V(G)$ of surviving vertices, define the score
+\[f(U) = |U| + t\,c(G[U]).\]
+Putting $S = V(G) \setminus U$, a graph $G$ is $t$-tough if and only if
+\begin{equation}\label{eq:tough}
+c(G[U]) \ge 2 \implies f(U) \le n.
+\end{equation}
+In particular, every $t$-tough graph with $t > 0$ is connected.
+Throughout the proof we apply~\eqref{eq:tough} only to subsets $U$ inducing at least two components.
+
+The idea of the proof is short.
+Assume for contradiction that deleting any edge in any leaf separator destroys $t$-toughness.
+For each leaf $i$ of a fixed clique tree $T$, we construct two upward paths from $i$: a terminal path $C_i$ stopping just below the nearest branching ancestor $B_i$, and a longer path $P_i$ extending to the highest ancestor reached by any vertex in the leaf separator $S_i$.
+Nonnegative vertex-derived node weights on $T$ bound the weight of $C_i$ strictly below $2t$ and the weight of $P_i$ strictly below $2t + 2$.
+Choosing a deepest branching subtree $D_a$ above which at most one descendant leaf continues, these paths cover every node of $D_a$ at least twice, forcing a total weight strictly smaller than the lower bound supplied by the pairwise disjoint leaf bags in $D_a$.
+
+\section{Clique trees and leaf separators}\label{sec:clique-trees}
+
+A \emph{clique tree} $T$ of a connected chordal graph $G$ is a tree whose nodes correspond bijectively to the maximal cliques of $G$, with bag $Q_a$ assigned to node $a$, such that for every vertex $v \in V(G)$ the support
+\[T_v = \{ a \in V(T) : v \in Q_a \}\]
+induces a nonempty connected subtree of $T$.
+Two distinct vertices $u, v$ are adjacent if and only if $T_u \cap T_v \ne \varnothing$, because every edge extends to a maximal clique.
+In particular, the closed neighbourhood of $v$ satisfies
+\begin{equation}\label{eq:closed-nbr}
+N[v] = \bigcup_{a \in T_v} Q_a.
+\end{equation}
+
+For completeness we recall the short proof of existence (cf.~\cite{Dirac1961}).
+
+\begin{lemma}\label{lem:clique-tree}
+Every finite connected chordal graph admits a clique tree.
+\end{lemma}
+
+\begin{proof}
+First, let $p, q$ be nonadjacent vertices in a connected chordal graph $H$, and choose an inclusion-minimal vertex set $S$ disjoint from $\{p, q\}$ separating them.
+Each $s \in S$ has neighbours in both the $p$-component $H_p$ and the $q$-component $H_q$ of $H - S$, since removing $s$ from $S$ reconnects $p$ and $q$.
+If two vertices of $S$ were nonadjacent, combining a shortest path between them with interior in $H_p$ and a shortest path between them with interior in $H_q$ would produce an induced cycle of length at least four, since each path is induced and there are no edges between the two interiors.
+Thus $S$ is a clique.
+
+Second, we show by induction on $|V(H)|$ that every connected noncomplete chordal graph $H$ has two nonadjacent simplicial vertices (vertices whose open neighbourhood is a clique).
+Taking $p, q, S, H_p, H_q$ as above, each induced subgraph $H[V(H_r) \cup S]$ ($r \in \{p, q\}$) is a smaller connected chordal graph.
+If it is complete, choose any vertex $v_r \in V(H_r)$; otherwise the induction hypothesis gives two nonadjacent simplicial vertices in it, and since $S$ is a clique at least one of them, say $v_r$, lies in $V(H_r)$.
+Because $S$ separates $H_r$ from the rest of $H$, the open neighbourhood of $v_r$ in $H$ coincides with its neighbourhood in $H[V(H_r) \cup S]$ and is a clique.
+Then $v_p$ and $v_q$ are nonadjacent simplicial vertices of $H$.
+
+Finally, we construct a clique tree of $H$ by induction on $|V(H)|$.
+If $H$ is complete, a single node with bag $V(H)$ suffices.
+Otherwise choose a simplicial vertex $v$ of $H$.
+Since $H$ is connected with $|V(H)| \ge 2$, the set $N(v)$ is nonempty and forms a clique.
+Deleting $v$ preserves connectivity (a path passing through $v$ can bypass it via the clique $N(v)$) and chordality.
+In a clique tree of $H - v$, pick a bag $Q_a$ containing the clique $N(v)$.
+The maximal cliques of $H$ consist of $N[v]$ together with all maximal cliques of $H - v$ other than $N(v)$.
+If $Q_a = N(v)$, enlarge $Q_a$ by adding $v$; otherwise attach a new leaf with bag $N[v]$ adjacent to $a$.
+In both cases the support of $v$ is connected (either $\{a\}$ or the new leaf), the support of each $u \in N(v)$ gains at most a leaf adjacent to $a \in T_u$, and all other supports are unchanged.
+\end{proof}
+
+Now fix any clique tree $T$ of our noncomplete $t$-tough chordal graph $G$.
+Since $G$ is noncomplete, $T$ has at least two nodes.
+For any edge $ab$ of $T$, deleting $ab$ partitions $T$ into two subtrees $A$ (containing $a$) and $D$ (containing $b$).
+Put $S = Q_a \cap Q_b$.
+Every vertex appearing in bags on both sides belongs to $S$ by connectivity of its support, so vertices whose supports lie wholly in $A$ and wholly in $D$ are disjoint and have no edges between them.
+By maximality of $Q_a$ and $Q_b$, both $Q_a \setminus Q_b$ and $Q_b \setminus Q_a$ are nonempty, supplying at least one surviving vertex on each side.
+Hence $c(G - S) \ge 2$, and~\eqref{eq:tough} gives $|S| \ge 2t$.
+
+For each leaf $i$ of $T$, write $L_i = Q_i$, let $S_i$ be the intersection of $L_i$ with the bag of its unique neighbour in $T$, and let $W_i = L_i \setminus S_i$ be the set of private vertices of $i$.
+Then
+\begin{equation}\label{eq:leaf-bounds}
+|S_i| \ge 2t, \qquad |W_i| \ge 1, \qquad |L_i| \ge 2t + 1.
+\end{equation}
+Since $t > 1$, we have $|S_i| \ge 3$.
+Every $w \in W_i$ has support $T_w = \{i\}$ and closed neighbourhood $N[w] = L_i$.
+
+\section{Consequences of critical leaf-separator edges}\label{sec:witness}
+
+Assume for contradiction that for every leaf $i$ of $T$ and every pair of distinct vertices $x, y \in S_i$, the graph $G - xy$ is not $t$-tough.
+(Note that $x, y \in S_i \subseteq L_i$, so $xy$ is indeed an edge of $G$.)
+Fix such a leaf $i$ and distinct $x, y \in S_i$.
+There exists a vertex subset $X \subseteq V(G)$ such that
+\[k = c\bigl((G - xy) - X\bigr) \ge 2, \qquad |X| < tk.\]
+
+If either $x$ or $y$ lay in $X$, then $(G - xy) - X = G - X$, contradicting~\eqref{eq:tough} for $U = V(G) \setminus X$.
+If $x$ and $y$ lay in the same component of $(G - xy) - X$, restoring $xy$ would leave $c(G - X) = k \ge 2$, again contradicting~\eqref{eq:tough}.
+Therefore both $x$ and $y$ survive outside $X$, lie in distinct components of $(G - xy) - X$, and satisfy $c(G - X) = k - 1$.
+
+Every common neighbour of $x$ and $y$ in $G$ must belong to $X$, as otherwise it would connect $x$ and $y$ in $(G - xy) - X$.
+These common neighbours include all $|S_i| - 2$ vertices of $S_i \setminus \{x, y\}$, all vertices of $W_i$ (so $W_i \subseteq X$ and $|W_i| \ge 1$), and at least one vertex in the bag of the neighbour of $i$ outside $L_i$ (which exists by maximality of that bag).
+These three sets are pairwise disjoint, so $|X| \ge |S_i| \ge 2t$.
+Combined with $|X| < tk$, this forces $k > 2$, hence $k \ge 3$.
+
+\begin{lemma}\label{lem:isolated}
+Both $x$ and $y$ are isolated vertices in $(G - xy) - X$.
+\end{lemma}
+
+\begin{proof}
+Suppose to the contrary that $x$ has a surviving neighbour $z \notin X$ in $G - xy$.
+Pick a private vertex $w \in W_i$; as noted above, $w \in X$.
+Set $Y = (X \setminus \{w\}) \cup \{x\}$.
+Then $|Y| = |X| < tk$, and $w, y, z \notin Y$.
+
+In $G - Y$, the edge $xy$ is absent because $x \in Y$.
+Moreover, $N_G(w) = L_i \setminus \{w\} = \{x, y\} \cup (S_i \setminus \{x, y\}) \cup (W_i \setminus \{w\})$.
+Every vertex in $(S_i \setminus \{x, y\}) \cup (W_i \setminus \{w\})$ is a common neighbour of $x$ and $y$ and therefore belongs to $X \setminus \{w\} \subseteq Y$, while $x \in Y$.
+Hence $y$ is the sole surviving neighbour of $w$ in $G - Y$.
+Restoring $w$ therefore attaches a pendant vertex to $y$ without merging any components of $(G - xy) - X$, and deleting $x$ leaves at least one component inside its old component (the one containing $z$).
+Consequently, $c(G - Y) \ge k \ge 2$ while $|Y| = |X| < tk$, contradicting~\eqref{eq:tough} for $G$.
+By symmetry, $y$ is also isolated in $(G - xy) - X$.
+\end{proof}
+
+Now define $R = V(G) \setminus (X \cup \{x, y\})$.
+By Lemma~\ref{lem:isolated}, deleting $\{x, y\}$ from $(G - xy) - X$ removes precisely two singleton components, so $c(G[R]) = k - 2 \ge 1$ and
+\begin{equation}\label{eq:R-gap}
+n - f(R) = |X| + 2 - t(k - 2) = (|X| - tk) + 2t + 2 < 2t + 2.
+\end{equation}
+Define
+\[I = \{ v \in V(G) : N[v] \cap R = \varnothing \}.\]
+Note that $I$ is disjoint from $R$, and $x, y \in I$ by Lemma~\ref{lem:isolated}.
+If $I$ contained two distinct nonadjacent vertices $u, v$, then $U = R \cup \{u, v\}$ would satisfy $c(G[U]) = c(G[R]) + 2 \ge 3$ and $f(U) = f(R) + 2t + 2$, violating~\eqref{eq:tough} and~\eqref{eq:R-gap}.
+Thus $I$ is a nonempty clique.
+Adding all of $I$ to $R$ gives $U = R \cup I$ with $c(G[U]) = c(G[R]) + 1 \ge 2$ and $f(U) = f(R) + |I| + t \le n$, so~\eqref{eq:R-gap} yields
+\begin{equation}\label{eq:I-bound}
+|I| + t \le n - f(R) < 2t + 2, \qquad |I| < t + 2.
+\end{equation}
+Because $x, y \in I$, every bag $Q_a$ with $a \in T_x \cup T_y$ is contained in $N[x] \cup N[y]$ and therefore misses $R$.
+By~\eqref{eq:closed-nbr}, this implies
+\begin{equation}\label{eq:support-I}
+T_v \subseteq T_x \cup T_y \implies v \in I.
+\end{equation}
+These conclusions hold for each chosen leaf-separator pair $(i, x, y)$, with its own witness set $X$ and associated sets $R$ and $I$.
+
+\begin{lemma}\label{lem:disjoint-leaves}
+The leaf bags $L_i$ of $T$ are pairwise disjoint, and $|V(T)| \ge 3$.
+\end{lemma}
+
+\begin{proof}
+Suppose two distinct leaves $i$ and $j$ share a vertex $x \in L_i \cap L_j$.
+Since $T_x$ is connected, it contains the edge incident to $i$, so $x \in S_i$.
+Choose any second vertex $y \in S_i \setminus \{x\}$ (possible since $|S_i| \ge 3$) and consider the set $I$ associated with $(i, x, y)$.
+Pick private vertices $w_i \in W_i$ and $w_j \in W_j$.
+Then $T_{w_i} = \{i\} \subseteq T_x$ and $T_{w_j} = \{j\} \subseteq T_x$, so~\eqref{eq:support-I} places both $w_i$ and $w_j$ in $I$.
+Yet $T_{w_i} \cap T_{w_j} = \varnothing$, so $w_i$ and $w_j$ are distinct and nonadjacent, contradicting the fact that $I$ is a clique.
+In particular, $T$ cannot have only two nodes, as both would be leaves whose bags intersect in at least $2t > 0$ vertices.
+\end{proof}
+
+\section{Two paths and nonnegative tree weights}\label{sec:weights}
+
+By Lemma~\ref{lem:disjoint-leaves}, $T$ has a nonleaf node $o$.
+Root $T$ at $o$; then $o$ has at least two children.
+Each leaf $i$ has a nearest proper ancestor $B_i$ with at least two children (possibly $B_i = o$).
+Let $C_i$ denote the node set of the path from $i$ up to, but excluding, $B_i$.
+Each node in $C_i$ other than $i$ has exactly one child, so $C_i$ is the entire descendant subtree of the child of $B_i$ containing $i$.
+Consequently, the terminal paths $C_i$ are pairwise disjoint.
+Call the nodes in $V(T) \setminus \bigcup_i C_i$ the \emph{core} of $T$.
+Note that $o$ and every $B_i$ lie in the core.
+
+For a subset $C \subseteq V(T)$ of tree nodes, define the confined vertices
+\[V(C) = \{ v \in V(G) : T_v \subseteq C \}.\]
+We say that a vertex $v \in S_i$ \emph{reaches} an ancestor $u$ of $i$ if $u \in T_v$.
+
+\begin{lemma}\label{lem:two-reach}
+For every leaf $i$, at least two vertices of $S_i$ reach $B_i$.
+Moreover, $V(C_i)$ is a nonempty clique satisfying
+\begin{equation}\label{eq:Ci-bound}
+|V(C_i)| < t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose at most one vertex of $S_i$ reaches $B_i$.
+If one vertex reaches $B_i$, let $x$ be that vertex; otherwise choose $x \in S_i$ reaching the highest ancestor of $i$ inside $C_i$ (nearest to $B_i$).
+Since $C_i$ is an entire child subtree of $B_i$ consisting of a single upward path from $i$, every vertex $v \in L_i$ satisfies $T_v \subseteq T_x$: private vertices have $T_v = \{i\} \subseteq T_x$, and any $v \in S_i \setminus \{x\}$ cannot leave $C_i$ through $B_i$ and stops at or below the top node of $T_x \cap C_i$.
+Pairing $x$ with any $y \in S_i \setminus \{x\}$, implication~\eqref{eq:support-I} gives $L_i \subseteq I$.
+Combining~\eqref{eq:leaf-bounds} and~\eqref{eq:I-bound} yields $2t + 1 \le |L_i| \le |I| < t + 2$, contradicting $t > 1$.
+
+Now pick distinct $x, y \in S_i$ both reaching $B_i$.
+By connectivity of $T_x$, we have $C_i \subseteq T_x$.
+Applying~\eqref{eq:support-I} to $(i, x, y)$ gives $V(C_i) \subseteq I$, so $V(C_i)$ is a clique.
+It is nonempty because $W_i \subseteq V(C_i)$.
+Since $B_i \in T_x \cap T_y$ and $B_i \notin C_i$, neither $x$ nor $y$ belongs to $V(C_i)$, whereas both lie in $I$.
+Hence $|V(C_i)| + 2 \le |I| < t + 2$ by~\eqref{eq:I-bound}, proving~\eqref{eq:Ci-bound}.
+\end{proof}
+
+For each leaf $i$, let $h_i$ be the highest ancestor of $i$ (nearest to $o$) reached by any member of $S_i$, and let $P_i$ be the node set of the path from $i$ up to and including $h_i$.
+By Lemma~\ref{lem:two-reach}, $h_i$ is an ancestor of $B_i$ (possibly $h_i = B_i$), so $C_i \cup \{B_i\} \subseteq P_i$.
+Choose $x \in S_i$ reaching $h_i$ and pair it with any $y \in S_i \setminus \{x\}$.
+Since $P_i \subseteq T_x$, every bag $Q_u$ with $u \in P_i$ misses the corresponding set $R$ from Section~\ref{sec:witness}.
+
+Next, for any node set $C \subseteq V(T)$, define
+\[g(C) = \max_{U \subseteq V(C)} f(U).\]
+Since $\varnothing \subseteq V(C)$ has $f(\varnothing) = 0$, we have $g(C) \ge 0$; whenever $V(C) \ne \varnothing$, picking any $v \in V(C)$ gives $f(\{v\}) = 1 + t > 0$, so every maximizer of $f$ over subsets of $V(C)$ is nonempty.
+Moreover, if $C_1, \dots, C_r$ are pairwise disjoint node sets (even if joined by tree edges) and $U_j \subseteq V(C_j)$ for each $j$, then the sets $U_j$ are pairwise disjoint and have no edges between them because their supports are disjoint.
+Hence $|{\bigcup_j U_j}| = \sum_j |U_j|$, $c(G[\bigcup_j U_j]) = \sum_j c(G[U_j])$, and
+\[f\!\left(\bigcup_{j=1}^r U_j\right) = \sum_{j=1}^r f(U_j).\]
+In particular, if $A$ and $D$ are the two components of $T - ab$ for any tree edge $ab$, then $V(A)$ and $V(D)$ are nonempty (containing $Q_a \setminus Q_b$ and $Q_b \setminus Q_a$), so their maximizers $U_A$ and $U_D$ are nonempty and $c(G[U_A \cup U_D]) \ge 2$.
+Applying~\eqref{eq:tough} yields
+\begin{equation}\label{eq:edge-g}
+g(A) + g(D) = f(U_A \cup U_D) \le n.
+\end{equation}
+
+For each node $a \in V(T)$, let $D_a$ be the descendant subtree rooted at $a$ (including $a$).
+Set
+\[F_a = \begin{cases} g(D_a) & \text{if } a \ne o, \\ n & \text{if } a = o, \end{cases}
+\qquad
+m_a = F_a - \sum_{b \text{ child of } a} F_b.\]
+We claim that $m_a \ge 0$ for every node $a$.
+If $a$ is a leaf, then $m_a = F_a = g(\{a\}) \ge 0$.
+Otherwise, let $U_b \subseteq V(D_b)$ maximize $f$ for each child $b$ of $a$; the child subtrees $D_b$ are pairwise disjoint subsets of $D_a$, so $U = \bigcup_b U_b \subseteq V(D_a)$ satisfies $\sum_b F_b = \sum_b g(D_b) = f(U)$.
+If $a \ne o$, then $f(U) \le g(D_a) = F_a$ by definition.
+If $a = o$, then $o$ has at least two children and each $D_b$ has $V(D_b) \ne \varnothing$ (containing $Q_b \setminus Q_o$), so each $U_b$ is nonempty, giving $c(G[U]) \ge 2$ and thus $f(U) \le n = F_o$ by~\eqref{eq:tough}.
+
+For any node set $U \subseteq V(T)$, write $m(U) = \sum_{u \in U} m_u$.
+Bottom-up induction gives the telescoping identity $m(D_a) = F_a$ for every node $a$.
+For each leaf $i$, the terminal path $C_i$ equals $D_c$ for a child $c$ of $B_i$ (so $c \ne o$).
+By Lemma~\ref{lem:two-reach}, every nonempty subset of $V(C_i)$ is a clique with score at most $|V(C_i)| + t$, hence
+\begin{equation}\label{eq:m-Ci}
+m(C_i) = g(C_i) = |V(C_i)| + t < 2t.
+\end{equation}
+
+\begin{lemma}\label{lem:m-Pi}
+For every leaf $i$,
+\begin{equation}\label{eq:m-Pi}
+m(P_i) < 2t + 2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $P_i = \{v_0, v_1, \dots, v_r\}$ with $v_0 = i$, $v_r = h_i$, and $v_{s+1}$ the parent of $v_s$.
+In the sum $\sum_{s=0}^r \bigl(F_{v_s} - \sum_{b \text{ child of } v_s} F_b\bigr)$, each term $F_{v_s}$ for $0 \le s < r$ cancels with the corresponding child term from $v_{s+1}$.
+The surviving negative terms are $-F_b = -g(D_b)$ for every child $b \notin P_i$ of a node in $P_i$, and the subtrees $D_b$ are precisely the components of $T - P_i$ contained in $D_{h_i}$.
+If $h_i = o$, then $F_{h_i} = n$ and there are no other components of $T - P_i$.
+If $h_i \ne o$, then $T \setminus D_{h_i}$ is the unique remaining component of $T - P_i$, and~\eqref{eq:edge-g} applied to the edge joining $h_i$ to its parent gives $F_{h_i} = g(D_{h_i}) \le n - g(T \setminus D_{h_i})$.
+In both cases,
+\[m(P_i) \le n - \sum_{C} g(C),\]
+where the sum runs over all connected components $C$ of $T - P_i$.
+
+Let $R$ be the surviving set associated with a pair $(i, x, y)$ such that $x \in S_i$ reaches $h_i$.
+Every bag along $P_i$ misses $R$, so for each $v \in R$ the nonempty connected subtree $T_v$ lies inside a unique component $C$ of $T - P_i$.
+Partitioning $R$ into the subsets $R_C = R \cap V(C)$ (some possibly empty) and using additivity gives
+\[f(R) = \sum_{C} f(R_C) \le \sum_{C} g(C).\]
+Combining with~\eqref{eq:R-gap} gives $m(P_i) \le n - f(R) < 2t + 2$.
+\end{proof}
+
+\section{Double-covering contradiction}\label{sec:contradiction}
+
+For a core node $a$ and a descendant leaf $i$ of $a$, say that $i$ \emph{continues above} $a$ if $a \ne o$ and the parent of $a$ lies in $P_i$.
+The root $o$ lies in the core and no leaf continues above $o$, so we may choose a core node $a$ of maximum depth above which at most one descendant leaf continues.
+Let $J$ be the set of all descendant leaves of $a$.
+
+We show that every node $u \in D_a$ is covered at least twice by the family of pairs $\{(C_i, P_i) : i \in J\}$, meaning
+\[\sum_{i \in J} \bigl(\mathbf{1}_{C_i}(u) + \mathbf{1}_{P_i}(u)\bigr) \ge 2.\]
+Suppose first that $u$ is a core node.
+If $u$ has a child $c$ in the core, then by the maximum-depth choice of $a$, at least two descendant leaves of $c$ continue above $c$; their paths $P_i$ contain $u$ (the parent of $c$), and both belong to $J$.
+Otherwise every child of $u$ belongs to a terminal path $C_i$, so $u = B_i$ for each such child, and distinct children give distinct leaves $i \in J$.
+Because $u$ is in the core, $u$ is not a leaf (so $u$ has at least one child), and if $u$ had only one child on some $C_i$ then $B_i$ would lie strictly above $u$, placing $u \in C_i$, a contradiction.
+Thus $u$ has at least two children, yielding at least two distinct leaves $i \in J$ with $B_i = u \in P_i$.
+In particular, since $a$ itself is a core node in $D_a$, we have $|J| \ge 2$.
+
+Suppose next that $u \in D_a$ is not in the core.
+Then $u \in C_i$ for some leaf $i$.
+Since $C_i$ is a downward path from $B_i$ to $i$, the leaf $i$ is a descendant of $u$ and hence of $a$, so $i \in J$.
+Because $C_i \subseteq P_i$, the node $u$ lies in both $C_i$ and $P_i$, giving multiplicity at least two.
+
+Since $m_u \ge 0$ for all $u \in V(T)$ and $|J| \ge 2$, equations~\eqref{eq:m-Ci} and~\eqref{eq:m-Pi} imply
+\begin{equation}\label{eq:double-upper}
+2F_a = 2m(D_a)
+\le \sum_{i \in J} \bigl(m(C_i) + m(P_i)\bigr)
+< |J|(2t + 2t + 2)
+= |J|(4t + 2).
+\end{equation}
+
+On the other hand, we claim that $L_i \subseteq V(D_a)$ for every leaf $i \in J$ that does not continue above $a$.
+Indeed, if some vertex $v \in L_i$ appeared in a bag outside $D_a$, then by connectivity $T_v$ would pass from $i$ to $a$ and on to the parent of $a$ (so $a \ne o$).
+Since $a$ is in the core, $i \ne a$, so $T_v$ would contain the neighbour of $i$, giving $v \in S_i$.
+Then $h_i$ would be at least as high as the parent of $a$, forcing $i$ to continue above $a$, a contradiction.
+
+We now bound $F_a$ from below in the two remaining cases.
+\begin{itemize}
+\item If no leaf in $J$ continues above $a$, let $U = \bigcup_{i \in J} L_i$.
+Then $U \subseteq V(D_a)$, and by Lemma~\ref{lem:disjoint-leaves} and~\eqref{eq:leaf-bounds}, $|U| \ge |J|(2t + 1)$.
+If $a = o$, then $F_o = n \ge |U| \ge |J|(2t + 1)$.
+If $a \ne o$, then $F_a = g(D_a) \ge f(U) \ge |U| \ge |J|(2t + 1)$.
+
+\item If exactly one leaf $j \in J$ continues above $a$, then $a \ne o$ and $F_a = g(D_a)$.
+Pick a private vertex $w \in W_j$ and set $U = \{w\} \cup \bigcup_{i \in J \setminus \{j\}} L_i$.
+Since $T_w = \{j\} \subseteq D_a$ and every $i \in J \setminus \{j\}$ satisfies $L_i \subseteq V(D_a)$, we have $U \subseteq V(D_a)$.
+Because $N[w] = L_j$ and the leaf bags are pairwise disjoint (Lemma~\ref{lem:disjoint-leaves}), $w$ is an isolated vertex of $G[U]$.
+Since $|J| \ge 2$, the set $J \setminus \{j\}$ is nonempty and contributes at least one other component, so $c(G[U]) \ge 2$.
+By~\eqref{eq:leaf-bounds},
+\[F_a = g(D_a) \ge f(U) = |U| + t\,c(G[U]) \ge 1 + (|J| - 1)(2t + 1) + 2t = |J|(2t + 1).\]
+\end{itemize}
+In either case $2F_a \ge |J|(4t + 2)$, contradicting the strict inequality~\eqref{eq:double-upper}.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+Let $G$ be a finite simple noncomplete chordal graph and suppose $\tau(G) = t > 1$.
+Since $G$ is noncomplete, deleting all vertices outside a nonadjacent pair gives a valid cut, so the minimum defining $\tau(G)$ is attained by some vertex subset $X$ with $c(G - X) \ge 2$ and $|X| / c(G - X) = t$ (in particular $t$ is rational).
+By Theorem~\ref{thm:main}, there is an edge $xy$ (in a leaf separator of any clique tree of $G$) such that $G - xy$ is $t$-tough, giving $\tau(G - xy) \ge t$.
+On the other hand, $c((G - xy) - X) \ge c(G - X) \ge 2$, so $\tau(G - xy) \le |X| / c((G - xy) - X) \le |X| / c(G - X) = t$.
+Thus $\tau(G - xy) = \tau(G)$, and $G$ is not minimally $t$-tough.
+\end{proof}
+
+\section{Formal verification and finite checks}\label{sec:checks}
+
+The full proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:main} has been formally verified in stock Lean~4.37.1 using module mode and \texttt{Std} only (no Mathlib dependency), across ten source modules under \texttt{lean/}:
+\texttt{Defs}, \texttt{Components}, \texttt{Simplicial}, \texttt{CliqueTree}, \texttt{Witness}, \texttt{PathsWeights}, \texttt{Main}, \texttt{Faithful}, and \texttt{Example} under \texttt{ChordalTough/}, together with \texttt{AuditChordalTough}.
+The main exported declarations establish:
+\begin{itemize}\raggedright
+\item \texttt{removable\_leaf\_separator\_edge} and \texttt{leaf\_separator\_edge}, producing a toughness-preserving edge inside a leaf separator of every rooted clique tree (with tree nodes proved to biject with maximal cliques);
+\item \texttt{no\_minimally\_tough\_chordal\_above\_one} and its ordered-field version \texttt{no\_minimally\_tough\_chordal\_field}, together with \texttt{ratio\_attained}, \texttt{hasToughness\_rational}, and \texttt{toughness\_preserved} (matching the upstream definition without assuming attainment);
+\item \texttt{hypotheses\_satisfiable}, exhibiting $K_5 - e$ (toughness $3/2$) as a non-vacuity witness; and
+\item \texttt{audit\_target\_unfolded} (in \texttt{AuditChordalTough}), unfolding the target down to primitive reachability and separation predicates.
+\end{itemize}
+All modules compile with \texttt{-t0 -j2} and warnings treated as errors, and contain no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{set\_option}, or custom axioms.
+Each of the sixteen audited theorems depends strictly on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with \texttt{Tree.maximal\_bag} axiom-free.
+Both root modules (\texttt{ChordalTough.Main} and \texttt{AuditChordalTough}) pass \texttt{leanchecker -v --fresh}, and an independent second kernel (\texttt{nanoda}) accepts the exported proof (4{,}667 declarations, zero errors).
+Three deliberately tampered copies (introducing \texttt{sorry}, altering \texttt{Target}, or injecting a false lemma) are all rejected by \texttt{build.sh}.
+A routine bridge from the standalone \texttt{Std}-only formulation to Mathlib's chordality predicate and real-number instances is outside the Mathlib-free standalone build.
+
+Independently of the formal proof, we also verified intermediate assertions and boundary examples by exact rational cross-multiplication over all separating cuts (Table~\ref{tab:checks}).
+
+\begin{table}[ht]
+\centering
+\caption{Exact finite verification checks on noncomplete chordal graphs with $t > 1$.}
+\label{tab:checks}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Graph family & $t > 1$ count & Minimal & Notes \\
+\midrule
+All connected ($\delta \ge 3$, $n = 5\text{--}8$) & $83$ & $0$ & $1, 3, 14, 65$ graphs \\
+$3$-trees ($n = 8\text{--}13$, exhaustive) & $11{,}888$ & $0$ & Canonical enumeration \\
+$3$-trees ($n = 14\text{--}16$, sampled) & $1{,}337$ & $0$ & Sampled attachments \\
+Induced $3$-, $4$-, $5$-sun ($n = 9\text{--}16$) & $31{,}477$ & $0$ & No universal vertex \\
+Random chordal ($n = 5\text{--}10$) & $184$ & $0$ & $25$ critical pairs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two small examples illustrate why the proof averages over all pairs in a leaf separator rather than ruling out individual critical edges.
+First, on six vertices $\{0,1,2,3,4,5\}$ with maximal cliques $\{0,1,2,3\}$, $\{1,2,3,4\}$, and $\{2,3,4,5\}$, the toughness is $\tau = 3/2$; deleting the edge $45$ and the separator $X = \{1,2,3\}$ yields $k = 3$ components and excess $kt - |X| = 3/2 > 1$.
+Second, on eight vertices formed from $K_4$ on $\{0,1,2,3\}$ by attaching $4, 5, 6, 7$ to $\{0,1,3\}$, $\{0,2,3\}$, $\{2,3,5\}$, and $\{3,5,6\}$, respectively, we have $\tau(G) = 3/2$, while the leaf separator $\{0,1,3\}$ contains one critical edge $01$ (deleting $01$ and $X = \{2,3,4,5\}$ isolates $0$ and $1$ alongside the edge $67$, giving $\tau(G - 01) = 4/3$) and two removable edges $03, 13$ satisfying $\tau(G - 03) = \tau(G - 13) = 3/2$.
+
+\begin{remark}\label{rem:formal}
+The formalization target
+\texttt{no\_minimally\_tough\_chordal\_above\_one}
+in the \emph{Formal Conjectures} benchmark~\cite{FormalConjectures} excludes complete graphs inside \texttt{IsMinimallyTough} and quantifies over real $t > 1$.
+Because $\tau(G)$ is attained at a rational ratio for every finite noncomplete graph, Corollary~\ref{cor:main} covers every real parameter $t > 1$ without restriction.
+Note also that Lemma~\ref{lem:isolated} and~\eqref{eq:I-bound} recover the case $1/2 < t \le 1$ of Katona and Varga~\cite{KatonaVarga2023} directly: $I$ contains both endpoints and a private vertex $w \in W_i$, so $|I| \ge 3 \ge t + 2$, contradicting $|I| < t + 2$.
+\end{remark}
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+The full theorem has been formally verified in stock Lean~4.37.1 (with independent kernel replay via \texttt{leanchecker} and \texttt{nanoda}), and the finite sanity checks are reproduced by the accompanying exact Python verifier.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chvatal1973}
+V.~Chv\'atal,
+\emph{Tough graphs and Hamiltonian circuits},
+Discrete Math.\ \textbf{5} (1973), 215--228.
+
+\bibitem{DFKMV2025}
+C.~Dallard, B.~Fern\'andez, G.~Y. Katona, M.~Milani\v{c}, and K.~Varga,
+\emph{On minimally tough chordal graphs},
+arXiv:2210.00383v4 (2025).
+
+\bibitem{Dirac1961}
+G.~A. Dirac,
+\emph{On rigid circuit graphs},
+Abh.\ Math.\ Sem.\ Univ.\ Hamburg \textbf{25} (1961), 71--76.
+
+\bibitem{FormalConjectures}
+Google DeepMind,
+\emph{Formal Conjectures: MinimallyToughChordal.lean},
+\raggedright\url{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean}.
+
+\bibitem{GMO2026}
+J.~P. Gollin, M.~Milani\v{c}, and L.~Ogrin,
+\emph{Minimal toughness in subclasses of weakly chordal graphs},
+arXiv:2603.05100 (2026).
+
+\bibitem{KatonaKhan2024}
+G.~Y. Katona and H.~Khan,
+\emph{Minimally tough chordal graphs with toughness at most $1/2$},
+Discrete Math.\ \textbf{347} (2024), Article 113491.
+
+\bibitem{KatonaVarga2023}
+G.~Y. Katona and K.~Varga,
+\emph{Minimal toughness in special graph classes},
+Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{25:3} (2023), \#1.
+
+\end{thebibliography}
+
+\end{document}

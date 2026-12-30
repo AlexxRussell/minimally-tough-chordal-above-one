@@ -1,0 +1,54 @@
+abbrev Rel (n : Nat) := Fin n → Fin n → Prop
+
+variable {n : Nat}
+
+def Simple (G : Rel n) : Prop :=
+  (∀ v, ¬ G v v) ∧ (∀ v w, G v w → G w v)
+
+def Noncomplete (G : Rel n) : Prop :=
+  ∃ v w, v ≠ w ∧ ¬ G v w
+
+def Consecutive {k : Nat} (i j : Fin k) : Prop :=
+  (i.val + 1) % k = j.val ∨ (j.val + 1) % k = i.val
+
+def Chordal (G : Rel n) : Prop :=
+  ¬ ∃ (k : Nat) (_ : 4 ≤ k) (v : Fin k → Fin n),
+    (∀ i j, v i = v j → i = j) ∧
+    (∀ i j, G (v i) (v j) ↔ Consecutive i j)
+
+def deleteEdge (G : Rel n) (x y : Fin n) : Rel n :=
+  fun u v => G u v ∧ ¬ ((u = x ∧ v = y) ∨ (u = y ∧ v = x))
+
+/-- Connectivity on the surviving vertices after deleting X. -/
+inductive Reach (G : Rel n) (X : List (Fin n)) : Fin n → Fin n → Prop where
+  | refl {u} : u ∉ X → Reach G X u u
+  | step {u v w} : Reach G X u v → G v w → w ∉ X → Reach G X u w
+
+/-- The k representatives are in pairwise distinct surviving components. -/
+def AtLeast (G : Rel n) (X : List (Fin n)) (k : Nat) : Prop :=
+  ∃ r : Fin k → Fin n, (∀ i, r i ∉ X) ∧
+    (∀ i j, i ≠ j → ¬ Reach G X (r i) (r j))
+
+def Tough (G : Rel n) (p q : Nat) : Prop :=
+  ∀ (X : List (Fin n)), X.Nodup → ∀ k, 2 ≤ k → AtLeast G X k →
+    p * k ≤ q * X.length
+
+def Attained (G : Rel n) (p q : Nat) : Prop :=
+  ∃ (X : List (Fin n)), X.Nodup ∧ ∃ k, 2 ≤ k ∧ AtLeast G X k ∧
+    p * k = q * X.length
+
+def MinimallyTough (G : Rel n) (p q : Nat) : Prop :=
+  Noncomplete G ∧ Tough G p q ∧ Attained G p q ∧
+    ∀ x y, G x y → ¬ Tough (deleteEdge G x y) p q
+
+/-- Exact theorem to prove, with t represented by p/q. -/
+def Target : Prop :=
+  ∀ (n : Nat) (G : Rel n), Simple G → Chordal G →
+    ∀ p q : Nat, 0 < q → q < p → ¬ MinimallyTough G p q
+
+/-- A stronger sufficient statement which omits the attainment hypothesis. -/
+def Removable : Prop :=
+  ∀ (n : Nat) (G : Rel n), Simple G → Chordal G → Noncomplete G →
+    ∀ p q : Nat, 0 < q → q < p → Tough G p q →
+    ∃ x y, G x y ∧ Tough (deleteEdge G x y) p q
+

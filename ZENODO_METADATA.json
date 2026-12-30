@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "No noncomplete chordal graph is minimally t-tough for t > 1",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-30",
+    "description": "Complete self-contained proof and stock Lean v4.37.1 module-mode (Std-only) formalization showing that every finite simple noncomplete t-tough chordal graph with real t > 1 contains a leaf-separator edge in any clique tree whose deletion preserves t-toughness. Consequently, no finite simple noncomplete chordal graph is minimally t-tough for any real t > 1, resolving the conjecture of Dallard, Fernandez, Katona, Milanic, and Varga. Verified by stock Lean 4.37.1, leanchecker --fresh, and nanoda (4,667 declarations, standard axioms only).",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "version": "1.0.0",
+    "language": "eng",
+    "keywords": [
+      "chordal graphs",
+      "graph toughness",
+      "minimally tough graphs",
+      "clique trees",
+      "leaf separators",
+      "Lean 4"
+    ],
+    "notes": "Dual license: CC-BY-4.0 for the manuscript and explanatory text; MIT for original Lean formalizations, verification scripts, and companion data.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/minimally-tough-chordal-above-one/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ]
+  }
+}

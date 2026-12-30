@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "finished": "2026-12-30T18:20:55Z",
+  "lean": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "theorems": ["ChordalTough.removable_leaf_separator_edge", "ChordalTough.no_minimally_tough_chordal_above_one"],
+  "axioms_allowed": ["propext", "Classical.choice", "Quot.sound"],
+  "flags": "-t0 -j2 -DwarningAsError=true",
+  "leanchecker_fresh_seconds": {
+    "ChordalTough.Main": 159,
+    "AuditChordalTough": 157
+  },
+  "sha256": {
+    "ChordalTough/Defs.lean": "8b39e64e5ca750ffc602068937194117142308bb85ecfc1e76c28410fa21aef9",
+    "ChordalTough/Components.lean": "bdf54f7afa89ef025cc35a44d56af09919b422de87bb06098f8ed1ded9b9f8f5",
+    "ChordalTough/Simplicial.lean": "3d778c88e5f83be17bb63f31001151840b433da854c65cd7b370f0f023b641a8",
+    "ChordalTough/CliqueTree.lean": "171adde4ed807a68bd0b7dcb4f63e78300fbd64733aa2929dbfdf9f1faf20a7b",
+    "ChordalTough/Witness.lean": "186c345697ad3535f390a7ece1a059a23a1e0c2c5dd973dc2209f3edddc9308c",
+    "ChordalTough/PathsWeights.lean": "ed4c305be4299e00ec2c60c8b5e4cc36fcb2928373a43962dd9af3634840c3f9",
+    "ChordalTough/Main.lean": "05ae2e2ee43e31d75b87fad2352a0086c2d045c12a81138ae18cf0087ed0f096",
+    "ChordalTough/Faithful.lean": "f21b70226055edf1dd33c6326fe023d741b85f6b1d21e0321d1a76954dc73a0d",
+    "ChordalTough/Example.lean": "1cc8b00ac48bafa14b66ae6420d570c0f306c6bf0cbfeee0342652e1fb9d162b",
+    "AuditChordalTough.lean": "f3ab25a94f789d81486ab626fd55fc7e2f52cffb46f8485433acb9f92d1c9d6a",
+    "build.sh": "6956c693926c435c90d905ded6e116af368a44c9d77c912c3cb8cc60ed1b8752",
+    "frozen-type.txt": "d6443f6edeea9b877bc859fe7bbb9d519fcf863ce90684967a642a04790f46e3",
+    ".build/ChordalTough/Defs.olean": "453a9ab78dacc3ce6a1639b6c722f3aff0c1d9dbef07297b2efe575feb8481b7",
+    ".build/ChordalTough/Components.olean": "bec3b0b9e094ae20577e3c8e384b41d2e4258b509d6cdac63be408188314b0f6",
+    ".build/ChordalTough/Simplicial.olean": "73b454c95c3fc79871d0eea09c54420d09d174f40120ed595cef73a8f000784f",
+    ".build/ChordalTough/CliqueTree.olean": "e460239b9c2bbd6ed7aaa8665647e2e9a781024b84262f8bd1b8312f06734405",
+    ".build/ChordalTough/Witness.olean": "2af264eaa53d15d3ec621385e0e3d6833b42f97f079c87c9c917f34cddb73a58",
+    ".build/ChordalTough/PathsWeights.olean": "af07ab0dfe2e33cb14ab8bfb0b90fc998557e7aa9f1dfd112659ddfd71500eaf",
+    ".build/ChordalTough/Main.olean": "2da8af4ac29a2d7940a3be036b9463f6f43f087972480bba4d0ad34bc4365b85",
+    ".build/ChordalTough/Faithful.olean": "7f257c98435bdaceac5edf1aea901124dc803e9b70cf463af3b6976e8f40d251",
+    ".build/ChordalTough/Example.olean": "34f11806ea9b8189eb1d8c3f956dc6c6bce9429b83ec88197c8c25a178b161ba",
+    ".build/AuditChordalTough.olean": "4e65fd33652a5c83854c518b6b5efa59c356744f30c83ce1bb5248eb6d0bd30c",
+    "axioms.txt": "1268b6420cad194aa357facefeaf2084bbca1c7543a90dd9c70a6523186526f3"
+  }
+}

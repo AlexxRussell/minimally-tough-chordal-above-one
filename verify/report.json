@@ -1,0 +1,63 @@
+{
+  "controls": {
+    "c4_min_1_tough": true,
+    "c4_non_chordal": true
+  },
+  "eight_vertex_leaf_separator": {
+    "edges": {
+      "01": {
+        "components": 3,
+        "cut_mask": 60,
+        "tau": "4/3"
+      },
+      "03": {
+        "components": 2,
+        "cut_mask": 11,
+        "tau": "3/2"
+      },
+      "13": {
+        "components": 2,
+        "cut_mask": 11,
+        "tau": "3/2"
+      }
+    },
+    "tau": "3/2"
+  },
+  "random_chordal_above_one": {
+    "critical_leaf_pairs_verified": 25,
+    "intersecting_leaf_pairs": 235,
+    "leaf_removable_ok": 184,
+    "seed": 20261230,
+    "tested": 184
+  },
+  "six_vertex_excess": {
+    "components": 2,
+    "cut_mask": 14,
+    "deleted_edge_components": 3,
+    "excess": "3/2",
+    "tau": "3/2"
+  },
+  "status": "PASS",
+  "three_tree_paths": [
+    {
+      "n": 7,
+      "removable_leaf_edges": 4,
+      "tau": "3/2"
+    },
+    {
+      "n": 8,
+      "removable_leaf_edges": 4,
+      "tau": "3/2"
+    },
+    {
+      "n": 9,
+      "removable_leaf_edges": 4,
+      "tau": "3/2"
+    },
+    {
+      "n": 10,
+      "removable_leaf_edges": 4,
+      "tau": "3/2"
+    }
+  ]
+}
